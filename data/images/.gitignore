@@ -1,0 +1,13 @@
+# Processing specific
+*.class
+*.jar
+*.exe
+*.app
+*.out
+
+# VS Code
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db
