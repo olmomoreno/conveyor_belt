@@ -59,67 +59,81 @@ void setup() {
 
 void draw() {
 
-  background(255);
+  background(black);
 
-  if((x-25==100)||(x+25==400)){
-    z1=0;
-    z2=0;
-  }
-  else{
-    z1=z1;
-    z2=z2;
-  }
+  // Paddings (units -> px)
+  int padding28 = 28;
+  int statusBarHeight = 24;
+  int topAppBarHeight = 45;
+  int margin = 16;
 
-  if((z1==1)&&(z2==1)){
-    z1=0;
-    z2=0;
-  }
-  else{
-    z1=z1;
-    z2=z2;
-  }
+  // Font size
+  int fontSize12 = 12;
+  int fontSize16 = 16;
+  int fontSize20 = 20;
+  int fontSize24 = 24;
+  int fontSize50 = 50;
 
-  strokeWeight(3);
-  line(100,100,400,100);
-  line(100,200,400,200);
+  // Draws card/working area separation line
+  int cardAreaWidth = 200;
   strokeWeight(1);
-  if(z1==0) {
-    fill(255,0,0);
-  }
-  else {
-    fill(0,255,0);
-  }
+  stroke(white);
+  line(cardAreaWidth, 0, cardAreaWidth, height);
 
-  rect(150,300,100,100);
+  // Draws card/working area background
+  noStroke();
+  fill(black);
+  rect(0, 0, cardAreaWidth, height);
 
-  if(z2==0) {
-    fill(255,0,0);
-  }
-  else {
-    fill(0,255,0);
-  }
+  // Draws Top App Bar
+  fill(gray1);
+  rect(0, statusBarHeight, cardAreaWidth, topAppBarHeight);
 
-  rect(350,300,100,100);
-  fill(0);
+  // Draws card
+  int cardWidth = cardAreaWidth - (margin * 2);
+  int roundCorners = 25;
+  fill(gray2);
+  rect(margin, statusBarHeight + topAppBarHeight + margin, cardWidth, height - statusBarHeight - topAppBarHeight - (margin * 2), roundCorners);
 
-  if(z1==1){
-    x = x - 1;
-  }
-  else{
-    x = x;
-  }
+  // Draws status bar image
+  int iconSize = 16;
+  int iconOffset = 4;
+  image(rocketIcon, cardAreaWidth - margin - iconSize, iconOffset, iconSize, iconSize);
 
-  if(z2==1){
-    x = x + 1;
-  }
-  else{
-    x = x;
-  }
+  // Writes clock time
+  int m = minute();  // Values from 0 - 59
+  int h = hour();    // Values from 0 - 23
+  int textOffsetHeight = 6;
+  String time = nf(h, 2) + ":" + nf(m, 2);
+  fill(white);
+  textFont(robotoRegular16, fontSize16);
+  text(time, margin, statusBarHeight - textOffsetHeight);
 
-  rect(x,150,50,50);
-  fill(0,0,255);
-  rect(105,60,10,100);
-  rect(395,60,10,100);
+  // Writes Top App Bar text
+  textOffsetHeight = 15;
+  String proLab = "Processing Lab";
+  textFont(robotoRegular24, fontSize24);
+  text(proLab, margin, statusBarHeight + topAppBarHeight - textOffsetHeight);
+
+  // Writes card title
+  String cardTitle = "Conveyor belt";
+  textFont(robotoRegular20, fontSize20);
+  text(cardTitle, margin * 2, statusBarHeight + topAppBarHeight + margin + padding28);
+
+  // Writes card subtitle
+  String cardSubTitle = "Automatic direction ";
+  textFont(robotoRegular12, fontSize12);
+  text(cardSubTitle, margin * 2, statusBarHeight + topAppBarHeight + margin + (padding28 * 2));
+
+  // Writes card number variable
+  textFont(robotoRegular50, fontSize50);
+  text(zoomValue, margin * 2, statusBarHeight + topAppBarHeight + margin + (padding28 * 5));
+
+  // Writes card number variable subtitle
+  String cardNumVArSub = "Conveyor control";
+  textFont(robotoRegular12, fontSize12);
+  text(cardNumVArSub, margin * 2, statusBarHeight + topAppBarHeight + margin + (padding28 * 6));
+
 }
 
 void mousePressed() {
@@ -133,7 +147,7 @@ void mousePressed() {
       }
     }
   }
-  
+
   if((mouseX>300)&&(mouseX<400)) {
     if((mouseY>250)&&(mouseY<350)) {
       if(z2==0) {
