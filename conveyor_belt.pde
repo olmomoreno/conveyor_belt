@@ -34,6 +34,9 @@ boolean lockMouseY = false;
 int zoomValue = 1;
 int previousMouseY = 0;
 
+int itemX = 375;
+
+
 int z1 = 0;
 int z2 = 0;
 int x = 250;
@@ -135,9 +138,21 @@ void draw() {
   text(cardNumVArSub, margin * 2, statusBarHeight + topAppBarHeight + margin + (padding28 * 6));
 
   // Draws conveyor belt
+  int convBeltX = 250;
+  int convBeltY = 150;
+  int convBeltW = 300;
+  int convBeltH = 100;
+  int convBeltCorners = 5;
   noStroke();
   fill(white);
-  rect(250, 150, 300, 100, 5);
+  rect(convBeltX, convBeltY, convBeltW, convBeltH, convBeltCorners);
+
+  // Draws conveyor belt item
+  int itemY = 175;
+  int itemSize = 50;
+  fill(green1);
+  stroke(black);
+  rect(itemX, itemY, itemSize, itemSize, convBeltCorners);
 
   // Layout (ERASE)
   stroke(white);
