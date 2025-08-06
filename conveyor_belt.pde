@@ -48,7 +48,7 @@ void setup() {
 
   // Loads image
   rocketIcon = loadImage("images/rocket_launch_24dp_FFFFFF.png");
-  sensorIcon = loadImage("images/motion-sensor.png");
+  sensorIcon = loadImage("images/motion-sensor.png"); // Move icons created by Freepik - Flaticon / https://www.flaticon.com/free-icons/move
   leftIcon = loadImage("images/arrow_back_ios_48dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.png");
   rightIcon = loadImage("images/arrow_forward_ios_48dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.png");
   
