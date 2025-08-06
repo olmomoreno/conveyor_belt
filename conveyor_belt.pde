@@ -134,6 +134,18 @@ void draw() {
   textFont(robotoRegular12, fontSize12);
   text(cardNumVArSub, margin * 2, statusBarHeight + topAppBarHeight + margin + (padding28 * 6));
 
+  // Draws conveyor belt
+  noStroke();
+  fill(white);
+  rect(250, 150, 300, 100, 5);
+
+  // Layout (ERASE)
+  stroke(white);
+  line(200, 0, 600, 400);
+  line(600, 0, 200, 400);
+  line(400, 0, 400, 400);
+  line(200, 200, 600, 200);
+
 }
 
 void mousePressed() {
