@@ -154,13 +154,35 @@ void draw() {
   stroke(black);
   rect(itemX, itemY, itemSize, itemSize, convBeltCorners);
 
-  // Layout (ERASE)
-  stroke(white);
-  line(200, 0, 600, 400);
-  line(600, 0, 200, 400);
-  line(400, 0, 400, 400);
-  line(200, 200, 600, 200);
+  // Display sensors icons
+  int sensorX = 250;
+  int sensorY = 252;
+  int sensorSize = 50;
 
+  for(int i = 0; i <= 1; i++){
+    image(sensorIcon, sensorX, sensorY, sensorSize,sensorSize);
+    sensorX += convBeltW - sensorSize;
+  }
+
+  sensorX = 250;
+  sensorY = 365;
+
+  for(int i = 0; i <= 1; i++){
+    pushMatrix();
+    translate(0, sensorIcon.height); // Move to bottom edge
+    scale(1, -1);             // Flip vertically
+    image(sensorIcon, sensorX, sensorY, sensorSize, sensorSize);
+    popMatrix();
+    sensorX += convBeltW - sensorSize;
+  }
+  
+  // Layout (ERASE)
+  // stroke(white);
+  // line(200, 0, 600, 400);
+  // line(600, 0, 200, 400);
+  // line(400, 0, 400, 400);
+  // line(200, 200, 600, 200);
+  // line(250, 0, 250, 400);
 }
 
 void mousePressed() {
